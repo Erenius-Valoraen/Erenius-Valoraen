@@ -14,4 +14,3 @@ Most of what I build comes from the same curiosity: markets generate enormous, m
 
 Market microstructure, numerical methods, real-time data systems, and the general project of making quantitative ideas run as actual software. Comfortable across **Python, JavaScript, and C#**, picking whichever the problem wants.
 
-Always happy to talk shop about order books, volatility, or anything quant-adjacent.
