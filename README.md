@@ -33,7 +33,7 @@ Simulating a market order is easy: walk the book and take liquidity. A limit ord
 * Order-flow imbalance and Avellaneda–Stoikov market-making strategies on top
 * Runs live against Binance or replays recorded history without lookahead bias
 
-`JavaScript` · `market microstructure` · `queue-position modelling` · `execution simulation`
+`Python` · `JavaScript` · `market microstructure` · `queue-position modelling`
 
 ### [volforge](https://github.com/Erenius-Valoraen/volforge) · Options backtesting engine
 
