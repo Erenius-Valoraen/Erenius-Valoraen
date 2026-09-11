@@ -12,15 +12,16 @@ I build software around **trading, market microstructure, and real-time data**. 
 
 The part of a trading system that takes price updates off the wire and gets them to the strategy threads that act on them. It moves 64-byte messages between CPU cores without ever taking a lock, and the interesting part is not the average delivery time but the variation, because slow deliveries cluster around the moments when the market is actually moving and being late costs the most.
 
-[![core-to-core latency](https://raw.githubusercontent.com/Erenius-Valoraen/mdbus/main/results/spsc_paced/body.png)](https://github.com/Erenius-Valoraen/mdbus)
+[![core-to-core latency](https://raw.githubusercontent.com/Erenius-Valoraen/mdbus/main/results/bus/environment.png)](https://github.com/Erenius-Valoraen/mdbus)
 
-* **134 ns** median core-to-core, with 98% of messages inside a 110 ns band
-* **5M messages** delivered with none lost, duplicated, reordered or corrupted
+* **123 ns** median core-to-core, 5M messages delivered with none lost, duplicated, reordered or corrupted
+* Measured the same binary on two machine configurations to separate code from environment: the median does not move while **p99 improves 6.2x and p99.99 improves 37x**
+* Isolation applied at runtime with a cgroup v2 cpuset partition and IRQ steering, so no reboot and no kernel command line change
 * Coordinated-omission-correct latency, measured against a fixed arrival schedule rather than actual send time
 * Timing instrument built and characterised first, since the obvious clock call costs a sixth of the thing being measured
 * Concurrency verified under ThreadSanitizer rather than assumed from the code reading correctly
 
-`C++20` · `lock-free` · `cache coherence` · `x86 rdtsc` · `ThreadSanitizer`
+`C++20` · `lock-free` · `cache coherence` · `x86 rdtsc` · `cgroup v2` · `ThreadSanitizer`
 
 ### [Limit-order fill simulator](https://github.com/Erenius-Valoraen/Limit-OrderFill-Simulator) · Would my limit order have filled?
 
