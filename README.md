@@ -14,8 +14,8 @@ The part of a trading system that takes price updates off the wire and gets them
 
 [![core-to-core latency](https://raw.githubusercontent.com/Erenius-Valoraen/mdbus/main/results/bus/environment.png)](https://github.com/Erenius-Valoraen/mdbus)
 
-* **123 ns** median core-to-core, 5M messages delivered with none lost, duplicated, reordered or corrupted
-* Measured the same binary on two machine configurations to separate code from environment: the median does not move while **p99 improves 6.2x and p99.99 improves 37x**
+* **123 ns** median core-to-core on isolated cores, with over 99.5% of messages inside 200 ns, and a 5M-message run delivered with none lost, duplicated, reordered or corrupted
+* Measured the same binary on two machine configurations to separate code from environment: the median moves only from 114 to 123 ns while **p99 improves 8x and p99.99 improves 33x**
 * Isolation applied at runtime with a cgroup v2 cpuset partition and IRQ steering, so no reboot and no kernel command line change
 * Coordinated-omission-correct latency, measured against a fixed arrival schedule rather than actual send time
 * Timing instrument built and characterised first, since the obvious clock call costs a sixth of the thing being measured
@@ -30,7 +30,7 @@ Simulating a market order is easy: walk the book and take liquidity. A limit ord
 [![live paper trader](https://raw.githubusercontent.com/Erenius-Valoraen/Limit-OrderFill-Simulator/main/docs/media/demo.gif)](https://github.com/Erenius-Valoraen/Limit-OrderFill-Simulator)
 
 * Joins at the back of the queue and burns through it as opposing trades print at your price
-* Attributes cancels ahead of or behind you with a size-weighted probability, biased toward behind, because assuming otherwise drags every order to the front and makes every strategy look profitable
+* Attributes cancels ahead of or behind you with a log-weighted probability, biased toward behind, because assuming otherwise drags every order to the front and makes every strategy look profitable
 * Order-flow imbalance and Avellaneda–Stoikov market-making strategies on top
 * Runs live against Binance or replays recorded history without lookahead bias
 
@@ -41,7 +41,7 @@ Simulating a market order is easy: walk the book and take liquidity. A limit ord
 Most retail options backtesters are wrong in ways you cannot see from the outside. They fill at mid-price, leak future data into indicators, treat a four-leg spread as four unrelated orders, and ignore margin entirely, which puts short-premium returns off by an order of magnitude. volforge takes the opposite position: the engine is open so the assumptions behind a result are auditable, and if a backtest says a strategy made money you should be able to read exactly which fill, margin and causality rules produced that number.
 
 * Look-ahead is **detected, not asserted**: strategies are replayed against progressively truncated sessions and the trades compared, resting on the fact that causal behaviour over [0, T] cannot depend on data after T
-* Custom indicators are checked for causality automatically by verifying `f(data[:k]) == f(data)[:k]`, and the detector is itself guarded by two deliberately cheating strategies
+* Indicators are causal by construction, since a value cannot be read until its last input bar has closed, and the look-ahead detector is itself tested against two deliberately cheating strategies
 * SPAN-style 16-scenario margin revaluation, so defined-risk spreads margin far below their legs
 * Greeks and implied volatility priced off a forward recovered from the chain by put-call parity, needing no index feed at all
 * Execution always runs at the finest resolution the data provides, regardless of the timeframe the strategy reasons in
