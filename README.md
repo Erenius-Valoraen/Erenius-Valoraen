@@ -1,22 +1,34 @@
+<img src="assets/ticker.svg" width="100%" alt="Ticker: HTN26 Kernel Rush 1st of 56 · Qwen3-4B 1470.8 tok/s on one H100 · 1.71x vLLM at batch 16 · mdbus p50 123 ns · p99.99 down 33x with isolated cores · Velocity x Stellar winner · open to Summer 2027 co-op">
+
+# Abhiraj Dutta
+
+I'm a CS student at Waterloo, and I like making things fast and then proving it. Most of what I build sits where systems meets markets: GPU inference, lock-free C++, and the order-book and options tools a trading desk would actually use.
+
+This year I won Dryft's Kernel Rush at Hack the North, 1st of 56, with an inference engine I wrote from scratch. My team also won the Velocity × Stellar Blockchain Challenge with [RateRace](https://github.com/jpranav0802/raterace).
+
+Looking for a **Summer 2027 co-op** (May–Aug). [LinkedIn](https://www.linkedin.com/in/dutta-abhiraj) · [Email](mailto:abhirajdutta7@gmail.com)
+
+## [kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
+
+Make Qwen3-4B decode faster on one H100 without changing a single output token. I started at 400 tok/s and finished at **1,470.8**:
+
+```
+400  native Transformers
+ → 1,013  custom Triton kernels
+ → 1,064  FP8 matmuls
+ → 1,280  self-trained draft head
+ → 1,432  cross-workload cache
+ → 1,471  tree speculative decoding      1st of 56 · USD 2,000
+```
+
+Then I benchmarked it against vLLM on the same GPU:
+
+<a href="https://github.com/Erenius-Valoraen/kernel-rush-qwen">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Abhiraj Dutta. Low-latency C++, GPU inference, market microstructure. 1st of 56 at Hack the North 2026; 1,470.8 tokens/s Qwen3-4B decode on one H100; 123 ns median core-to-core; 33x lower p99.99 latency." src="assets/header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kernel-rush-dark.svg">
+  <img alt="Decode throughput in tokens/s. Batch 1: Transformers 47, vLLM 175, kernel-rush 302 (1.73x vLLM). Batch 4: 149, 623, 558 (0.90x). Batch 16: 682, 2,438, 4,181 (1.71x)." src="assets/kernel-rush-light.svg" width="100%">
 </picture>
-
-**[LinkedIn](https://www.linkedin.com/in/dutta-abhiraj)** &nbsp;·&nbsp; **[Email](mailto:abhirajdutta7@gmail.com)**
-
-| Award | Result | Prize |
-| :-- | :-- | --: |
-| **Hack the North 2026** · Dryft Kernel Rush track | **1st of 56** (individual) | USD 2,000 |
-| **Velocity × Stellar Blockchain Challenge 2026** · [RateRace](https://github.com/jpranav0802/raterace) | **Winner** (team of 3) | CAD 5,000 |
-
-## Featured: [kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
-
-A from-scratch Qwen3-4B decode engine on one H100 that won its track at Hack the North. It took the starter's 400 tokens/s to **1,470.8 tokens/s** without changing a single output token, and it beats vLLM at batch 1 and 16.
-
-<a href="https://github.com/Erenius-Valoraen/kernel-rush-qwen"><img src="https://raw.githubusercontent.com/Erenius-Valoraen/kernel-rush-qwen/main/assets/progression.png" alt="Throughput by stage: native Transformers 400, Triton kernels 1013, FP8 1064, draft head 1280, cross-workload cache 1432, tree speculation 1471 tokens/s" width="100%"></a>
-
-`Triton` `CUDA graphs` `FP8 matmuls` `tree speculative decoding` `self-trained draft head` · 4–6x faster than HuggingFace Transformers, bit-identical greedy output
+</a>
 
 ## Systems and trading
 
