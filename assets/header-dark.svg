@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="266" viewBox="0 0 960 266" role="img" aria-label="Abhiraj Dutta. 1st of 56 at Hack the North 2026; 1,470.8 tokens/s Qwen3-4B decode; 123 ns median core-to-core; 33x lower p99.99 latency.">
+<text x="2" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="42" font-weight="700" fill="#e6edf3">Abhiraj Dutta</text>
+<text x="3" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" fill="#e6edf3">Low-latency C++ <tspan fill="#9198a1">·</tspan> GPU inference <tspan fill="#9198a1">·</tspan> market microstructure</text>
+<text x="3" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1">Honours CS, University of Waterloo  ·  <tspan fill="#3fb950" font-weight="600">open to Summer 2027 co-op (May–Aug)</tspan></text>
+<rect x="0.5" y="150.5" width="224" height="111" rx="10" fill="#151b23" stroke="#3d444d"/>
+<rect x="0.5" y="164" width="3" height="84" rx="1.5" fill="#d29922"/>
+<text x="20" y="196" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="30" font-weight="700" fill="#d29922">1st<tspan font-size="15" font-weight="600" fill="#9198a1"> of 56</tspan></text>
+<text x="20" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Hack the North 2026</text>
+<text x="20" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1">Dryft Kernel Rush track</text>
+<rect x="245.5" y="150.5" width="224" height="111" rx="10" fill="#151b23" stroke="#3d444d"/>
+<rect x="245.5" y="164" width="3" height="84" rx="1.5" fill="#3fb950"/>
+<text x="265" y="196" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="30" font-weight="700" fill="#3fb950">1,470.8<tspan font-size="15" font-weight="600" fill="#9198a1"> tok/s</tspan></text>
+<text x="265" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Qwen3-4B decode, one H100</text>
+<text x="265" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1">bit-identical greedy output</text>
+<rect x="490.5" y="150.5" width="224" height="111" rx="10" fill="#151b23" stroke="#3d444d"/>
+<rect x="490.5" y="164" width="3" height="84" rx="1.5" fill="#4493f8"/>
+<text x="510" y="196" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="30" font-weight="700" fill="#4493f8">123<tspan font-size="15" font-weight="600" fill="#9198a1"> ns</tspan></text>
+<text x="510" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">median core-to-core</text>
+<text x="510" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1">lock-free C++20 market-data bus</text>
+<rect x="735.5" y="150.5" width="224" height="111" rx="10" fill="#151b23" stroke="#3d444d"/>
+<rect x="735.5" y="164" width="3" height="84" rx="1.5" fill="#4493f8"/>
+<text x="755" y="196" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="30" font-weight="700" fill="#4493f8">33x<tspan font-size="15" font-weight="600" fill="#9198a1"></tspan></text>
+<text x="755" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">lower p99.99 tail latency</text>
+<text x="755" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9198a1">runtime core isolation, no reboot</text>
+</svg>

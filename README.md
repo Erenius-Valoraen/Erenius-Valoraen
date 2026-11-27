@@ -1,35 +1,84 @@
-# Abhiraj Dutta
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img alt="Abhiraj Dutta. Low-latency C++, GPU inference, market microstructure. 1st of 56 at Hack the North 2026; 1,470.8 tokens/s Qwen3-4B decode on one H100; 123 ns median core-to-core; 33x lower p99.99 latency." src="assets/header-light.svg" width="100%">
+</picture>
 
-Honours Computer Science at the University of Waterloo. I build low-latency systems, GPU inference engines and market-microstructure tools, and I care most about measuring them honestly.
+**[LinkedIn](https://www.linkedin.com/in/dutta-abhiraj)** &nbsp;·&nbsp; **[Email](mailto:abhirajdutta7@gmail.com)**
 
-**Open to Summer 2027 co-op (May to August).**
+| Award | Result | Prize |
+| :-- | :-- | --: |
+| **Hack the North 2026** · Dryft Kernel Rush track | **1st of 56** (individual) | USD 2,000 |
+| **Velocity × Stellar Blockchain Challenge 2026** · RateRace | **Winner** (team of 3) | CAD 5,000 |
 
-**Hack the North 2026:** Dryft Kernel Rush track, 1st of 56 (USD 2,000)<br>
-**Velocity × Stellar Blockchain Challenge 2026:** winner (CAD 5,000, team)
+## Featured: [kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
 
-[LinkedIn](https://www.linkedin.com/in/dutta-abhiraj) · [Email](mailto:abhirajdutta7@gmail.com)
+A from-scratch Qwen3-4B decode engine on one H100 that won its track at Hack the North. It took the starter's 400 tokens/s to **1,470.8 tokens/s** without changing a single output token, and it beats vLLM at batch 1 and 16.
 
----
+<a href="https://github.com/Erenius-Valoraen/kernel-rush-qwen"><img src="https://raw.githubusercontent.com/Erenius-Valoraen/kernel-rush-qwen/main/assets/progression.png" alt="Throughput by stage: native Transformers 400, Triton kernels 1013, FP8 1064, draft head 1280, cross-workload cache 1432, tree speculation 1471 tokens/s" width="100%"></a>
 
-## Selected work
+`Triton` `CUDA graphs` `FP8 matmuls` `tree speculative decoding` `self-trained draft head` · 4–6x faster than HuggingFace Transformers, bit-identical greedy output
 
-**[kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)** · Qwen3-4B decode engine on one H100<br>
-1st of 56 at Hack the North. 1,470.8 tokens/s, 4–6x faster than HuggingFace Transformers and faster than vLLM at batch 1 and 16, with bit-identical greedy output. Custom Triton kernels, CUDA graphs, FP8 matmuls and tree speculative decoding with a self-trained draft head.
+## Systems and trading
 
-**[mdbus](https://github.com/Erenius-Valoraen/mdbus)** · Lock-free market-data bus in C++20<br>
-123 ns median core-to-core on isolated cores. 5M messages with none lost, duplicated or reordered. Runtime core isolation cut p99 by 8x and p99.99 by 33x with the median barely moving. Verified under ThreadSanitizer.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-**[volforge](https://github.com/Erenius-Valoraen/volforge)** · Options backtesting engine, C++ core with a Python strategy layer<br>
-Look-ahead detected by replaying against truncated sessions, not asserted. SPAN-style 16-scenario margin. Greeks priced off a forward recovered by put-call parity.
+### [mdbus](https://github.com/Erenius-Valoraen/mdbus)
+Lock-free market-data bus in C++20.
 
-**[limit-order-fill-simulator](https://github.com/Erenius-Valoraen/limit-order-fill-simulator)** · Would my limit order have filled?<br>
-Rebuilds the book from live Binance L2 data and estimates hidden queue position as trades and cancels arrive. Runs order-flow-imbalance and Avellaneda–Stoikov strategies without lookahead.
+<a href="https://github.com/Erenius-Valoraen/mdbus"><img src="https://raw.githubusercontent.com/Erenius-Valoraen/mdbus/main/results/bus/environment.png" alt="Same code on two machine configurations: isolation cuts p99 by 8x, p99.9 by 10x and p99.99 by 33x" width="100%"></a>
 
-**[Implied-volatility surface viewer](https://github.com/Erenius-Valoraen/Implied-Volatility-Surface-Viewer)** · Interactive 3D IV surface<br>
-Hybrid Newton–Raphson and bisection solver, animated through the trading day.
+- **123 ns** median core-to-core on isolated cores
+- 5M messages, none lost, duplicated or reordered
+- Runtime isolation (cgroup v2, IRQ steering) cut **p99 by 8x** and **p99.99 by 33x**
+- Coordinated-omission-correct timing; verified under ThreadSanitizer
 
-**Also:** [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch)
+</td>
+<td width="50%" valign="top">
+
+### [limit-order-fill-simulator](https://github.com/Erenius-Valoraen/limit-order-fill-simulator)
+Would my limit order have filled?
+
+<a href="https://github.com/Erenius-Valoraen/limit-order-fill-simulator"><img src="https://raw.githubusercontent.com/Erenius-Valoraen/limit-order-fill-simulator/main/docs/media/demo.gif" alt="Live paper trader running on Binance L2 data" width="100%"></a>
+
+- Rebuilds the book from **live Binance L2** data
+- Estimates hidden queue position as trades and cancels arrive
+- Order-flow-imbalance and **Avellaneda–Stoikov** market making
+- Live or replayed, with no lookahead
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [volforge](https://github.com/Erenius-Valoraen/volforge)
+Options backtesting engine: C++ core, Python strategy layer.
+
+- Look-ahead **detected, not asserted**: strategies replayed against truncated sessions
+- Indicator causality checked automatically, guarded by two deliberately cheating strategies
+- SPAN-style 16-scenario margin, so spreads margin below their legs
+- Greeks priced off a forward recovered by put-call parity
+
+</td>
+<td width="50%" valign="top">
+
+### [Implied-volatility surface viewer](https://github.com/Erenius-Valoraen/Implied-Volatility-Surface-Viewer)
+Interactive 3D IV surface from intraday options prices.
+
+- Black–Scholes inverted with a hybrid **Newton–Raphson / bisection** solver
+- Surface animated through the trading day beside the underlying
+
+### Also
+[CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
+
+</td>
+</tr>
+</table>
 
 ## Stack
 
-C++20 · Python · Triton · CUDA · JavaScript · C# · Linux performance tooling · options pricing and market microstructure
+**Languages** C++20 · Python · C · JavaScript/TypeScript · C#<br>
+**GPU** Triton · CUDA · PyTorch<br>
+**Systems** Linux perf tooling · cgroups · lock-free concurrency · ThreadSanitizer<br>
+**Finance** options pricing · market microstructure · backtesting
