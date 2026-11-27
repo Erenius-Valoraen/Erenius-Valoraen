@@ -1,63 +1,35 @@
-# Hi, I'm Abhiraj 👋
+# Abhiraj Dutta
 
-### Honours Computer Science @ [University of Waterloo](https://uwaterloo.ca/)
+Honours Computer Science at the University of Waterloo. I build low-latency systems, GPU inference engines and market-microstructure tools, and I care most about measuring them honestly.
 
-I build software around **trading, market microstructure, and real-time data**. Most of my projects start with a quantitative idea and end with me trying to make it fast enough, accurate enough, and robust enough to actually run.
+**Open to Summer 2027 co-op (May to August).**
 
----
+**Hack the North 2026:** Dryft Kernel Rush track, 1st of 56 (USD 2,000)<br>
+**Velocity × Stellar Blockchain Challenge 2026:** winner (CAD 5,000, team)
 
-## What I'm working on
-
-### [mdbus](https://github.com/Erenius-Valoraen/mdbus) · Lock-free market-data bus
-
-The part of a trading system that takes price updates off the wire and gets them to the strategy threads that act on them. It moves 64-byte messages between CPU cores without ever taking a lock, and the interesting part is not the average delivery time but the variation, because slow deliveries cluster around the moments when the market is actually moving and being late costs the most.
-
-[![core-to-core latency](https://raw.githubusercontent.com/Erenius-Valoraen/mdbus/main/results/bus/environment.png)](https://github.com/Erenius-Valoraen/mdbus)
-
-* **123 ns** median core-to-core, 5M messages delivered with none lost, duplicated, reordered or corrupted
-* Measured the same binary on two machine configurations to separate code from environment: the median does not move while **p99 improves 6.2x and p99.99 improves 37x**
-* Isolation applied at runtime with a cgroup v2 cpuset partition and IRQ steering, so no reboot and no kernel command line change
-* Coordinated-omission-correct latency, measured against a fixed arrival schedule rather than actual send time
-* Timing instrument built and characterised first, since the obvious clock call costs a sixth of the thing being measured
-* Concurrency verified under ThreadSanitizer rather than assumed from the code reading correctly
-
-`C++20` · `lock-free` · `cache coherence` · `x86 rdtsc` · `cgroup v2` · `ThreadSanitizer`
-
-### [Limit-order fill simulator](https://github.com/Erenius-Valoraen/Limit-OrderFill-Simulator) · Would my limit order have filled?
-
-Simulating a market order is easy: walk the book and take liquidity. A limit order is not, because whether you fill depends entirely on your place in the queue at your price, and no exchange publishes that. Binance tells you there are 4.2 BTC resting at 67,000, never which of those orders is yours. This reconstructs the book from a live feed, estimates the hidden queue position from aggregated data, and corrects that estimate as trades and cancels arrive.
-
-[![live paper trader](https://raw.githubusercontent.com/Erenius-Valoraen/Limit-OrderFill-Simulator/main/docs/media/demo.gif)](https://github.com/Erenius-Valoraen/Limit-OrderFill-Simulator)
-
-* Joins at the back of the queue and burns through it as opposing trades print at your price
-* Attributes cancels ahead of or behind you with a size-weighted probability, biased toward behind, because assuming otherwise drags every order to the front and makes every strategy look profitable
-* Order-flow imbalance and Avellaneda–Stoikov market-making strategies on top
-* Runs live against Binance or replays recorded history without lookahead bias
-
-`Python` · `JavaScript` · `market microstructure` · `queue-position modelling`
-
-### [volforge](https://github.com/Erenius-Valoraen/volforge) · Options backtesting engine
-
-Most retail options backtesters are wrong in ways you cannot see from the outside. They fill at mid-price, leak future data into indicators, treat a four-leg spread as four unrelated orders, and ignore margin entirely, which puts short-premium returns off by an order of magnitude. volforge takes the opposite position: the engine is open so the assumptions behind a result are auditable, and if a backtest says a strategy made money you should be able to read exactly which fill, margin and causality rules produced that number.
-
-* Look-ahead is **detected, not asserted**: strategies are replayed against progressively truncated sessions and the trades compared, resting on the fact that causal behaviour over [0, T] cannot depend on data after T
-* Custom indicators are checked for causality automatically by verifying `f(data[:k]) == f(data)[:k]`, and the detector is itself guarded by two deliberately cheating strategies
-* SPAN-style 16-scenario margin revaluation, so defined-risk spreads margin far below their legs
-* Greeks and implied volatility priced off a forward recovered from the chain by put-call parity, needing no index feed at all
-* Execution always runs at the finest resolution the data provides, regardless of the timeframe the strategy reasons in
-
-`C++20` · `derivatives pricing` · `margin modelling` · `causality verification`
-
-### [Implied-volatility surface viewer](https://github.com/Erenius-Valoraen/Implied-Volatility-Surface-Viewer)
-
-An interactive 3D viewer that recovers implied volatility from intraday options prices with a hybrid Newton–Raphson and bisection solver, then animates the surface through the trading day alongside the underlying.
-
-`Python` · `numerical methods` · `options pricing`
+[LinkedIn](https://www.linkedin.com/in/dutta-abhiraj) · [Email](mailto:abhirajdutta7@gmail.com)
 
 ---
 
-## Interests
+## Selected work
 
-**Market microstructure · options · numerical methods · low-latency systems · real-time data**
+**[kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)** · Qwen3-4B decode engine on one H100<br>
+1st of 56 at Hack the North. 1,470.8 tokens/s, 4–6x faster than HuggingFace Transformers and faster than vLLM at batch 1 and 16, with bit-identical greedy output. Custom Triton kernels, CUDA graphs, FP8 matmuls and tree speculative decoding with a self-trained draft head.
 
-I mostly work in **C++, Python, JavaScript, and C#**, depending on what I'm building.
+**[mdbus](https://github.com/Erenius-Valoraen/mdbus)** · Lock-free market-data bus in C++20<br>
+123 ns median core-to-core on isolated cores. 5M messages with none lost, duplicated or reordered. Runtime core isolation cut p99 by 8x and p99.99 by 33x with the median barely moving. Verified under ThreadSanitizer.
+
+**[volforge](https://github.com/Erenius-Valoraen/volforge)** · Options backtesting engine, C++ core with a Python strategy layer<br>
+Look-ahead detected by replaying against truncated sessions, not asserted. SPAN-style 16-scenario margin. Greeks priced off a forward recovered by put-call parity.
+
+**[limit-order-fill-simulator](https://github.com/Erenius-Valoraen/limit-order-fill-simulator)** · Would my limit order have filled?<br>
+Rebuilds the book from live Binance L2 data and estimates hidden queue position as trades and cancels arrive. Runs order-flow-imbalance and Avellaneda–Stoikov strategies without lookahead.
+
+**[Implied-volatility surface viewer](https://github.com/Erenius-Valoraen/Implied-Volatility-Surface-Viewer)** · Interactive 3D IV surface<br>
+Hybrid Newton–Raphson and bisection solver, animated through the trading day.
+
+**Also:** [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch)
+
+## Stack
+
+C++20 · Python · Triton · CUDA · JavaScript · C# · Linux performance tooling · options pricing and market microstructure
