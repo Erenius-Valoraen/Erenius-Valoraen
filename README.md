@@ -70,7 +70,7 @@ Interactive 3D IV surface from intraday options prices.
 - Surface animated through the trading day beside the underlying
 
 ### Also
-[RateRace](https://github.com/jpranav0802/raterace) (Velocity × Stellar winner: live FX auction with Soroban escrow) · [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
+[RateRace](https://github.com/jpranav0802/raterace) (Velocity × Stellar winner: payout providers bid on every remittance, funds held in Soroban escrow) · [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
 
 </td>
 </tr>
