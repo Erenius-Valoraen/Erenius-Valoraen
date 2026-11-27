@@ -13,7 +13,7 @@ Looking for a **Summer 2027 co-op** (May–Aug). [LinkedIn](https://www.linkedin
 Make Qwen3-4B decode faster on one H100 without changing a single output token. I started at 400 tok/s and finished at **1,470.8**:
 
 ```
-400  native Transformers
+     400  native Transformers
  → 1,013  custom Triton kernels
  → 1,064  FP8 matmuls
  → 1,280  self-trained draft head
