@@ -8,7 +8,7 @@
 | Award | Result | Prize |
 | :-- | :-- | --: |
 | **Hack the North 2026** · Dryft Kernel Rush track | **1st of 56** (individual) | USD 2,000 |
-| **Velocity × Stellar Blockchain Challenge 2026** · RateRace | **Winner** (team of 3) | CAD 5,000 |
+| **Velocity × Stellar Blockchain Challenge 2026** · [RateRace](https://github.com/jpranav0802/raterace) | **Winner** (team of 3) | CAD 5,000 |
 
 ## Featured: [kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
 
@@ -70,7 +70,7 @@ Interactive 3D IV surface from intraday options prices.
 - Surface animated through the trading day beside the underlying
 
 ### Also
-[CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
+[RateRace](https://github.com/jpranav0802/raterace) (Velocity × Stellar winner: live FX auction with Soroban escrow) · [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
 
 </td>
 </tr>
