@@ -2,9 +2,22 @@
 
 I'm a CS student at Waterloo, and I like making things fast and then proving it. Most of what I build sits where systems meets markets: GPU inference, lock-free C++, and the order-book and options tools a trading desk would actually use.
 
-This year I won Dryft's Kernel Rush at Hack the North, 1st of 56, with an inference engine I wrote from scratch. My team also won the Velocity × Stellar Blockchain Challenge with [RateRace](https://github.com/jpranav0802/raterace).
-
 Looking for a **Summer 2027 co-op** (May–Aug). [LinkedIn](https://www.linkedin.com/in/dutta-abhiraj) · [Email](mailto:abhirajdutta7@gmail.com)
+
+## Hackathons
+
+I love hackathons: one weekend, a problem I haven't touched before, and a working demo by Sunday. I won three of them this fall, each in a completely different area.
+
+**Hack the North 2026 · 1st of 56** in Dryft's Kernel Rush track (USD 2,000)<br>
+Wrote an inference engine from scratch that made Qwen3-4B decode 3.7x faster on one H100 with bit-identical output. [kernel-rush-qwen →](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
+
+**Pivot Hacks 2026 · 1st place** at Waterloo Tech Week<br>
+Trustify fact-checks statistical claims against official US government data *as it was published on the day the claim was made*, so it can tell "accurate at the time" from "wrong from the start". Python on Snowflake, with point-in-time, revision-aware queries. [CrowdSolution →](https://github.com/Erenius-Valoraen/CrowdSolution)
+
+**Velocity × Stellar Blockchain Challenge 2026 · 1st of 50 teams** (CAD 5,000)<br>
+RateRace is a marketplace where payout providers bid in real time on every cross-border transfer, so families get the best rate. Soroban escrow, provider deposits with penalties for late payouts, and on-chain rate checks against a price oracle. [RateRace →](https://github.com/jpranav0802/raterace)
+
+I liked them enough to build [pred-market](https://github.com/Erenius-Valoraen/pred-market), a prediction market for hackathons.
 
 ## [kernel-rush-qwen](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
 
@@ -16,7 +29,7 @@ Make Qwen3-4B decode faster on one H100 without changing a single output token. 
  → 1,064  FP8 matmuls
  → 1,280  self-trained draft head
  → 1,432  cross-workload cache
- → 1,471  tree speculative decoding      1st of 56 · USD 2,000
+ → 1,471  tree speculative decoding
 ```
 
 Then I benchmarked it against vLLM on the same GPU:
@@ -80,7 +93,7 @@ Interactive 3D IV surface from intraday options prices.
 - Surface animated through the trading day beside the underlying
 
 ### Also
-[RateRace](https://github.com/jpranav0802/raterace) (Velocity × Stellar winner: payout providers bid on every remittance, funds held in Soroban escrow) · [CrowdSolution](https://github.com/Erenius-Valoraen/CrowdSolution) (PivotHacks 2026) · [pred-market](https://github.com/Erenius-Valoraen/pred-market) · [VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
+[VisualML](https://github.com/Erenius-Valoraen/VisualML) (neural network from scratch, with live visualisations) · [Renderer](https://github.com/Erenius-Valoraen/Renderer) (OpenGL)
 
 </td>
 </tr>
