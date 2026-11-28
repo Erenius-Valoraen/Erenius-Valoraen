@@ -1,5 +1,3 @@
-<img src="assets/ticker.svg" width="100%" alt="Ticker: HTN26 Kernel Rush 1st of 56 · Qwen3-4B 1470.8 tok/s on one H100 · 1.71x vLLM at batch 16 · mdbus p50 123 ns · p99.99 down 33x with isolated cores · Velocity x Stellar winner · open to Summer 2027 co-op">
-
 # Abhiraj Dutta
 
 I'm a CS student at Waterloo, and I like making things fast and then proving it. Most of what I build sits where systems meets markets: GPU inference, lock-free C++, and the order-book and options tools a trading desk would actually use.
