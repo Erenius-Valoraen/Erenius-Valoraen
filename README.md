@@ -9,7 +9,7 @@ Looking for a **Summer 2027 co-op** (May–Aug). [LinkedIn](https://www.linkedin
 I love hackathons: one weekend, a problem I haven't touched before, and a working demo by Sunday. I won three of them this fall, each in a completely different area.
 
 **Hack the North 2026 · 1st of 56** in Dryft's Kernel Rush track (USD 2,000)<br>
-Wrote an inference engine from scratch that made Qwen3-4B decode 3.7x faster on one H100 with bit-identical output. [kernel-rush-qwen →](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
+Wrote an inference engine from scratch that decodes Qwen3-4B at 1,470.8 tok/s on one H100 (3.7x the 400 tok/s starter code, 3.7–6.4x HuggingFace Transformers) with bit-identical output. [kernel-rush-qwen →](https://github.com/Erenius-Valoraen/kernel-rush-qwen)
 
 **Pivot Hacks 2026 · 1st place** at Waterloo Tech Week<br>
 Trustify fact-checks statistical claims against official US government data *as it was published on the day the claim was made*, so it can tell "accurate at the time" from "wrong from the start". Python on Snowflake, with point-in-time, revision-aware queries. [CrowdSolution →](https://github.com/Erenius-Valoraen/CrowdSolution)
@@ -40,6 +40,13 @@ Then I benchmarked it against vLLM on the same GPU:
   <img alt="Decode throughput in tokens/s. Batch 1: Transformers 47, vLLM 175, kernel-rush 302 (1.73x vLLM). Batch 4: 149, 623, 558 (0.90x). Batch 16: 682, 2,438, 4,181 (1.71x)." src="assets/kernel-rush-light.svg" width="100%">
 </picture>
 </a>
+
+## Linux kernel
+
+- **Merged for Linux 7.4:** speaker and mute-LED support for the HP Spectre x360 16 in the kernel's Realtek audio driver.
+- **Submitted:** a fix for a use-after-free in the GFS2 filesystem found by Google's syzbot fuzzer. I reproduced the crash in a QEMU VM with KASAN and traced it to an unchecked block number read from a corrupted disk image.
+
+[My patches on lore.kernel.org →](https://lore.kernel.org/all/?q=f%3Aabhirajdutta7)
 
 ## Systems and trading
 
@@ -101,7 +108,7 @@ Interactive 3D IV surface from intraday options prices.
 
 ## Stack
 
-**Languages** C++20 · Python · C · JavaScript/TypeScript · C#<br>
+**Languages** C++20 · C · Python · TypeScript/JavaScript · Rust · Java · SQL · Bash · C#<br>
 **GPU** Triton · CUDA · PyTorch<br>
 **Systems** Linux perf tooling · cgroups · lock-free concurrency · ThreadSanitizer<br>
 **Finance** options pricing · market microstructure · backtesting
